@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0e11">
-  <title>AngoConnect — Conecta oficial</title>
+  <title>AngoConnect — Entrar ou Criar Conta</title>
   <style>
     :root {
       --bg-main: #0d0e11;
@@ -1728,9 +1728,355 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(225, 29, 42, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(245, 166, 35, 0.15), transparent 45%),
+        var(--bg-main);
+    }
+
+    .auth-wrapper {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .auth-brand-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .auth-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .auth-logo-badge {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 6px 24px rgba(225, 29, 42, 0.3);
+    }
+
+    .auth-brand-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .auth-brand-title .ango { color: #fff; }
+    .auth-brand-title .con { color: var(--red); }
+    .auth-brand-title .nect { color: var(--gold); }
+
+    .auth-hero-headline {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+    }
+
+    .auth-hero-headline span {
+      background: var(--gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-hero-sub {
+      max-width: 420px;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .auth-feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .auth-pill {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #d1d5db;
+      font-size: 13px;
+    }
+
+    .auth-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--bg-card);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 24px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--bg-input);
+    }
+
+    .auth-tab {
+      padding: 10px;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .auth-form-group {
+      margin-bottom: 16px;
+    }
+
+    .auth-form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #d1d5db;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .auth-form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .auth-form-input:focus {
+      border-color: var(--gold);
+    }
+
+    .auth-form-extra {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .auth-form-extra label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .auth-form-extra a {
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(225, 29, 42, 0.35);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .auth-submit-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .auth-notice {
+      min-height: 1.4em;
+      margin-bottom: 12px;
+      color: #fca5a5;
+      font-size: 13px;
+    }
+
+    .auth-demo-note {
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .auth-guest-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .auth-guest-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    #app-shell[hidden],
+    .auth-form[hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 820px) {
+      .auth-wrapper {
+        max-width: 440px;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .auth-brand-side {
+        align-items: center;
+        text-align: center;
+      }
+
+      .auth-hero-headline {
+        font-size: 28px;
+      }
+
+      .auth-feature-pills {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .auth-screen {
+        padding: 20px 14px;
+      }
+
+      .auth-card {
+        padding: 24px 20px;
+      }
+
+      .auth-form-extra {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 319px) {
+      body {
+        min-width: 0;
+      }
+    }
   </style>
 </head>
 <body>
+  <main class="auth-screen" id="auth-screen">
+    <div class="auth-wrapper">
+      <section class="auth-brand-side" aria-labelledby="auth-headline">
+        <div class="auth-logo-row">
+          <div class="auth-logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 85" width="40" height="30" fill="none">
+              <path d="M44 12C27.4 12 14 24.5 14 40C14 47.4 17.1 54.1 22.1 59.1L18 71L31.2 66.2C35.1 67.4 39.5 68 44 68" stroke="#16181d" stroke-width="6" stroke-linecap="round"/>
+              <path d="M16 32C19.5 20.4 30.7 12 44 12C50.5 12 56.5 14 61.5 17.4" stroke="#e11d2a" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="28" cy="28" r="4" stroke="#e11d2a" stroke-width="3.5" fill="#fff"/>
+              <circle cx="44" cy="26" r="4" stroke="#e11d2a" stroke-width="3.5" fill="#fff"/>
+              <circle cx="34" cy="44" r="4" stroke="#16181d" stroke-width="3.5" fill="#fff"/>
+              <path d="M41 72L62 18L76 54" stroke="#16181d" stroke-width="6" stroke-linecap="round"/>
+              <path d="M55 36L62 18L72 44" stroke="#f5a623" stroke-width="6" stroke-linecap="round"/>
+              <path d="M68 20C74 14.8 81.8 12 90 12C105.5 12 116 23.5 116 39C116 54.5 104.5 66 89 66C83.5 66 78.5 64.5 74.2 62L81 73" stroke="#f5a623" stroke-width="6" stroke-linecap="round"/>
+              <path d="M115.5 36C116 52.5 104.5 66 89 66C83.5 66 78.5 64.5 74.2 62L81 73" stroke="#e11d2a" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="auth-brand-title" aria-label="AngoConnect">
+            <span class="ango">Ango</span><span class="con">Con</span><span class="nect">nect</span>
+          </span>
+        </div>
+        <h1 class="auth-hero-headline" id="auth-headline">Conecta-te com o melhor de <span>Angola</span>.</h1>
+        <p class="auth-hero-sub">Partilha momentos, descobre vídeos criativos e acompanha o que está a acontecer em Luanda e em todas as províncias.</p>
+        <div class="auth-feature-pills" aria-label="Funcionalidades">
+          <span class="auth-pill">🇦🇴 Comunidade Angolana</span>
+          <span class="auth-pill">🎥 Vídeos Curtos</span>
+          <span class="auth-pill">💬 Mensagens Rápidas</span>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-label="Entrar ou criar conta">
+        <div class="auth-tabs" role="tablist" aria-label="Autenticação">
+          <button class="auth-tab active" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="login-form">Entrar</button>
+          <button class="auth-tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="register-form">Criar Conta</button>
+        </div>
+
+        <p class="auth-notice" id="auth-notice" role="status" aria-live="polite"></p>
+
+        <form class="auth-form" id="login-form">
+          <div class="auth-form-group">
+            <label for="login-user">E-mail ou Telemóvel</label>
+            <input type="text" id="login-user" class="auth-form-input" placeholder="exemplo@email.com ou 923 000 000" autocomplete="username" required>
+          </div>
+          <div class="auth-form-group">
+            <label for="login-pass">Palavra-passe</label>
+            <input type="password" id="login-pass" class="auth-form-input" placeholder="••••••••" autocomplete="current-password" required>
+          </div>
+          <div class="auth-form-extra">
+            <label><input type="checkbox" checked> Manter sessão</label>
+            <a href="#" id="forgot-password">Esqueceste a palavra-passe?</a>
+          </div>
+          <button type="submit" class="auth-submit-btn">Entrar no AngoConnect</button>
+        </form>
+
+        <form class="auth-form" id="register-form" hidden>
+          <div class="auth-form-group">
+            <label for="register-name">Nome Completo</label>
+            <input type="text" id="register-name" class="auth-form-input" placeholder="Ex: Laierth Manuel" autocomplete="name" required>
+          </div>
+          <div class="auth-form-group">
+            <label for="register-contact">E-mail ou Telemóvel (+244)</label>
+            <input type="text" id="register-contact" class="auth-form-input" placeholder="exemplo@email.com ou 923 000 000" autocomplete="email" required>
+          </div>
+          <div class="auth-form-group">
+            <label for="register-pass">Criar Palavra-passe</label>
+            <input type="password" id="register-pass" class="auth-form-input" placeholder="Mínimo 6 caracteres" minlength="6" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="auth-submit-btn">Criar Conta Gratuita</button>
+        </form>
+
+        <p class="auth-demo-note">A autenticação ainda não está configurada. Podes explorar a demonstração como visitante.</p>
+        <button class="auth-guest-btn" id="continue-as-guest" type="button">Continuar como visitante</button>
+      </section>
+    </div>
+  </main>
+  <div id="app-shell" hidden>
   <aside class="nav-rail" aria-label="Navegação">
     <button class="brand-mark" type="button" aria-label="AngoConnect, início"><span>A</span></button>
     <nav class="rail-menu" aria-label="Secções">
@@ -1970,8 +2316,48 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
 
   <script>
+    const authScreen = document.querySelector("#auth-screen");
+    const appShell = document.querySelector("#app-shell");
+    const authNotice = document.querySelector("#auth-notice");
+    const loginForm = document.querySelector("#login-form");
+    const registerForm = document.querySelector("#register-form");
+    const loginTab = document.querySelector("#tab-login");
+    const registerTab = document.querySelector("#tab-register");
+
+    function switchAuthTab(mode) {
+      const registering = mode === "register";
+      loginForm.hidden = registering;
+      registerForm.hidden = !registering;
+      loginTab.classList.toggle("active", !registering);
+      registerTab.classList.toggle("active", registering);
+      loginTab.setAttribute("aria-selected", String(!registering));
+      registerTab.setAttribute("aria-selected", String(registering));
+      authNotice.textContent = "";
+    }
+
+    loginTab.addEventListener("click", () => switchAuthTab("login"));
+    registerTab.addEventListener("click", () => switchAuthTab("register"));
+    document.querySelector("#forgot-password").addEventListener("click", event => {
+      event.preventDefault();
+      authNotice.textContent = "A recuperação de palavra-passe estará disponível quando a autenticação for configurada.";
+    });
+
+    [loginForm, registerForm].forEach(form => {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        authNotice.textContent = "A autenticação ainda não está configurada. Continua como visitante para explorar a demonstração.";
+      });
+    });
+
+    document.querySelector("#continue-as-guest").addEventListener("click", () => {
+      authScreen.hidden = true;
+      appShell.hidden = false;
+      showToast("Estás a explorar o AngoConnect como visitante");
+    });
+
     const composer = document.querySelector("#composer");
     const composerText = document.querySelector("#composer-text");
     const publishButton = document.querySelector("#publish-post");
