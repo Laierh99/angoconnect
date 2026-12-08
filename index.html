@@ -2318,7 +2318,29 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script>
+    <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD1eX1N-YxXCQGbPScMpzZQ7D9CLtJ04vQ",
+      authDomain: "angoconnect-7b1b7.firebaseapp.com",
+      projectId: "angoconnect-7b1b7",
+      storageBucket: "angoconnect-7b1b7.firebasestorage.app",
+      messagingSenderId: "964949350060",
+      appId: "1:964949350060:web:f2eca3bf74bd0e5b3f7109",
+      measurementId: "G-X291SVBJB4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
     const authScreen = document.querySelector("#auth-screen");
     const appShell = document.querySelector("#app-shell");
     const authNotice = document.querySelector("#auth-notice");
@@ -2342,16 +2364,49 @@
     registerTab.addEventListener("click", () => switchAuthTab("register"));
     document.querySelector("#forgot-password").addEventListener("click", event => {
       event.preventDefault();
-      authNotice.textContent = "A recuperação de palavra-passe estará disponível quando a autenticação for configurada.";
+      authNotice.textContent = "A recuperação de palavra-passe estará disponível em breve.";
     });
 
-    [loginForm, registerForm].forEach(form => {
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        authNotice.textContent = "A autenticação ainda não está configurada. Continua como visitante para explorar a demonstração.";
-      });
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const inputs = loginForm.querySelectorAll("input");
+      const email = inputs[0].value.trim();
+      const password = inputs[1].value;
+      authNotice.textContent = "A entrar...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        authScreen.hidden = true;
+        appShell.hidden = false;
+      } catch (err) {
+        authNotice.textContent = "E-mail ou palavra-passe incorretos.";
+      }
     });
 
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const inputs = registerForm.querySelectorAll("input");
+      const name = inputs[0].value.trim();
+      const email = inputs[inputs.length - 2].value.trim();
+      const password = inputs[inputs.length - 1].value;
+      authNotice.textContent = "A criar conta...";
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        if (name) await updateProfile(cred.user, { displayName: name });
+        authScreen.hidden = true;
+        appShell.hidden = false;
+      } catch (err) {
+        authNotice.textContent = "Erro ao criar conta: " + err.message;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authScreen.hidden = true;
+        appShell.hidden = false;
+      }
+    });
     document.querySelector("#continue-as-guest").addEventListener("click", () => {
       authScreen.hidden = true;
       appShell.hidden = false;
