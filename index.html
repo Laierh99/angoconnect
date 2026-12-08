@@ -2318,19 +2318,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-    <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      onAuthStateChanged,
-      updateProfile
-    } from "https://gstatic.com";
-
+      <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script>
     const firebaseConfig = {
       apiKey: "AIzaSyD1eX1N-YxXCQGbPScMpzZQ7D9CLtJ04vQ",
-      authDomain: "angoconnect-7b1b7.firebaseapp.com",
+      authDomain: "https://firebaseapp.com",
       projectId: "angoconnect-7b1b7",
       storageBucket: "angoconnect-7b1b7.firebasestorage.app",
       messagingSenderId: "964949350060",
@@ -2338,8 +2331,8 @@
       measurementId: "G-X291SVBJB4"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
 
     const authScreen = document.querySelector("#auth-screen");
     const appShell = document.querySelector("#app-shell");
@@ -2375,7 +2368,7 @@
       authNotice.textContent = "A entrar...";
 
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await auth.signInWithEmailAndPassword(email, password);
         authScreen.hidden = true;
         appShell.hidden = false;
       } catch (err) {
@@ -2392,8 +2385,8 @@
       authNotice.textContent = "A criar conta...";
 
       try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        if (name) await updateProfile(cred.user, { displayName: name });
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        if (name) await cred.user.updateProfile({ displayName: name });
         authScreen.hidden = true;
         appShell.hidden = false;
       } catch (err) {
@@ -2401,13 +2394,13 @@
       }
     });
 
-    onAuthStateChanged(auth, (user) => {
+    auth.onAuthStateChanged((user) => {
       if (user) {
         authScreen.hidden = true;
         appShell.hidden = false;
       }
     });
-    document.querySelector("#continue-as-guest").addEventListener("click", () => {
+
       authScreen.hidden = true;
       appShell.hidden = false;
       showToast("Estás a explorar o AngoConnect como visitante");
